@@ -20,7 +20,7 @@ def get_rating(cloud_cover: float) -> float:
     """
     if cloud_cover >= 95.0:
         return 0.0  # Unobservable
-    return 1.0      # Observable (weather-wise)
+    return ((100 - cloud_cover) / 2.0)  # Observable (weather-wise)
 
 def get_weather_rating_grid(lat_grid: np.ndarray, lon_grid: np.ndarray) -> np.ndarray:
     """
@@ -101,4 +101,5 @@ if __name__ == "__main__":
     print("Hello from weather")
 
 
-#if (light_pollution_lat - math.floor(light_pollution_lat) > 
+#def get_light_rating(light_pollution_lat, light_pollution_long, ): 
+# if (light_pollution_lat - math.floor(light_pollution_lat) >  

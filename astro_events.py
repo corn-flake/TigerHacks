@@ -99,7 +99,7 @@ def get_score_data_for_event(event: AstronomicalEvent) -> list[tuple[float, floa
     # Transform Moon to all locations AT ONCE
     object_altaz_grid = moon_celestial_coords.transform_to(all_altaz_frames)
 
-    weather_grid = None # Use numpy grid with weather API
+    weather_scores_grid = weather.get_weather_rating_grid(lat_grid.value, lon_grid.value)
     
     print("ending location calculation")
 
@@ -117,14 +117,18 @@ def get_score_data_for_event(event: AstronomicalEvent) -> list[tuple[float, floa
     # (e.g., Object is 10 deg above horizon)
     is_object_up = object_altaz_grid.alt > 10 * u.degree 
 
-    is_too_cloudy = 
+    # NEW MASK: create a boolean mask from the weather grid
+    # is_not_cloudy will be True where the score is 1.0
+    is_not_cloudy = (weather_scores_grid == 1.0)
     
     # Combine masks: score is > 0 only where it's dark AND the object is up
-    visible_mask = np.logical_and(is_dark, is_object_up, is_too_cloudy)
+    # AND it is not cloudy
+    visible_mask_astro = np.logical_and(is_dark, is_object_up)
+    visible_mask_final = np.logical_and(visible_mask_astro, is_not_cloudy)
     
-    # Where the mask is True, set the score to the object's altitude
+    # Where the final mask is True, set the score to the object's altitude
     # .value strips the "degree" unit, leaving a plain float
-    scores[visible_mask] = object_altaz_grid.alt[visible_mask].value
+    scores[visible_mask_final] = object_altaz_grid.alt[visible_mask_final].value
     
     print("Scoring complete.")
     
