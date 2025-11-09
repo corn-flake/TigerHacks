@@ -13,7 +13,7 @@ def make_heatmap(scored_coords: list[tuple[float, float, float]]):
                 gradient={0.1: 'blue', 0.5: 'lime', 1.0: 'red'},
                 radius=70, 
                 blur=35,
-                max_zoom=1).add_to(m)
+                max_zoom=18).add_to(m)
         
         return m
 
