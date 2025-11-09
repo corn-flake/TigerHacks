@@ -9,11 +9,14 @@ def make_heatmap(scored_coords: list[tuple[float, float, float]]):
         
         HeatMap(scored_coords, 
                 name="Best Visibilty Map",
-                radius=25, 
-                blur=15, 
+                #min_opacity=0.2,
+                gradient={0.1: 'blue', 0.5: 'lime', 1.0: 'red'},
+                radius=70, 
+                blur=35,
                 max_zoom=1).add_to(m)
         
         return m
+
 
 
 if __name__ == "__main__":

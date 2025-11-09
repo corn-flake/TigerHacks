@@ -5,6 +5,7 @@ import datetime as dt
 # Added get_sun to the import list
 from astropy.coordinates import get_body, get_sun, SkyCoord, solar_system_ephemeris, AltAz
 import astropy
+import weather
 
 class AstronomicalEvent:
     def __init__(self, time: dt.datetime, coordinates: SkyCoord, description: str) -> None:
@@ -97,6 +98,8 @@ def get_score_data_for_event(event: AstronomicalEvent) -> list[tuple[float, floa
     
     # Transform Moon to all locations AT ONCE
     object_altaz_grid = moon_celestial_coords.transform_to(all_altaz_frames)
+
+    weather_grid = None # Use numpy grid with weather API
     
     print("ending location calculation")
 
@@ -113,9 +116,11 @@ def get_score_data_for_event(event: AstronomicalEvent) -> list[tuple[float, floa
     
     # (e.g., Object is 10 deg above horizon)
     is_object_up = object_altaz_grid.alt > 10 * u.degree 
+
+    is_too_cloudy = 
     
     # Combine masks: score is > 0 only where it's dark AND the object is up
-    visible_mask = np.logical_and(is_dark, is_object_up)
+    visible_mask = np.logical_and(is_dark, is_object_up, is_too_cloudy)
     
     # Where the mask is True, set the score to the object's altitude
     # .value strips the "degree" unit, leaving a plain float

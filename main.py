@@ -10,8 +10,8 @@ def main():
     
     scored_coords = astro_events.get_score_data_for_event(event)
     
-    heatmap = heatmap.make_heatmap(scored_coords)
-    
+    best_visibility_map = heatmap.make_heatmap(scored_coords)
+    best_visibility_map.save("index.html")
 
 if __name__ == "__main__":
     main()
